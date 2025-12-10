@@ -1,0 +1,23 @@
+spring:
+  sql:
+    init:
+      mode: always
+      platform: h2
+      continue-on-error: true
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driverClassName: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: create
+    defer-datasource-initialization: true
+    show-sql: true
+
+logging:
+  level:
+    org.springframework.test.context.cache.DefaultContextCache: ERROR
+    org.springframework.test.context.cache: ERROR
+    org.springframework.test.context.support.DefaultTestContext: ERROR
+    org.springframework.test.context.junit.jupiter.SpringExtension: ERROR

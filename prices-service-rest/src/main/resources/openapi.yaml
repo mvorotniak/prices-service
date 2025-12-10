@@ -1,0 +1,99 @@
+openapi: 3.0.3
+info:
+  title: Prices API
+  version: 1.0.0
+  description: API to search for prices.
+
+servers:
+  - url: http://localhost:8080
+    description: Local server
+
+tags:
+  - name: prices
+
+paths:
+  /prices/search:
+    post:
+      summary: Get product price
+      operationId: get-price
+      tags:
+        - prices
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PriceRequest'
+      responses:
+        '200':
+          description: Price retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PriceResponse'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        '500':
+          description: Server error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+components:
+  schemas:
+    ErrorResponse:
+      type: object
+      properties:
+        status:
+          type: integer
+          format: int32
+        message:
+          type: string
+    PriceRequest:
+      type: object
+      required: [ date, productId, brandId ]
+      properties:
+        date:
+          type: string
+          format: date-time
+        productId:
+          type: integer
+          format: int64
+        brandId:
+          type: integer
+          format: int64
+    PriceResponse:
+      type: object
+      required: [ productId, brandId, priceList, startDate, endDate, price ]
+      properties:
+        productId:
+          type: integer
+          format: int64
+        brandId:
+          type: integer
+          format: int64
+        priceList:
+          type: integer
+          format: int64
+        startDate:
+          type: string
+          format: date-time
+        endDate:
+          type: string
+          format: date-time
+        price:
+          type: number
+          format: double
+
+
